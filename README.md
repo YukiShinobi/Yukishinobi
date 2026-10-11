@@ -231,3 +231,13 @@ What I bring: **real client-facing work, full-stack project experience, server o
 <img src="https://capsule-render.vercel.app/api?type=waving&height=110&section=footer&color=0:050505,50:242424,100:641b1b" width="100%" />
 
 </div>
+
+
+## Current featured projects — October 2026
+
+- **[Project Creation](https://github.com/YukiShinobi/project-creation)** — mobile-first gamified fitness web app; [test deployment](https://project-creation-theta.vercel.app/). Still under production acceptance testing.
+- **[Simply Management website](https://github.com/YukiShinobi/SIMPLYMANAGEMENT-WEBSITE)** — React/Vite services site, interactive order builder and Yuki/Astral discovery games; [live site](https://simplymanagement-website.vercel.app/). Order database configuration is pending.
+- **[Veyra](https://github.com/YukiShinobi/YukiShinobi-veyra)** — Discord bot and community/server operations system owned and developed by Yuki.
+- **[Personal site](https://github.com/YukiShinobi/yukishinobi.dev)** — static developer portfolio.
+
+The smaller learning repositories document focused experiments in security, community tools, analytics, creator workflows and state management. A repository being published does not necessarily imply a supported production service.
