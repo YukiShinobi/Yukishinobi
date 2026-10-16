@@ -241,3 +241,32 @@ What I bring: **real client-facing work, full-stack project experience, server o
 - **[Personal site](https://github.com/YukiShinobi/yukishinobi.dev)** — static developer portfolio.
 
 The smaller learning repositories document focused experiments in security, community tools, analytics, creator workflows and state management. A repository being published does not necessarily imply a supported production service.
+
+
+---
+
+## `> daily_build_streak`
+
+**The goal: ship or improve something real every day.** Consistency beats empty activity.
+
+### Daily contribution loop
+
+- [ ] Pick one small, useful task from an active project.
+- [ ] Make a real change: fix a bug, improve documentation, add a test, refactor code, or record a learning experiment.
+- [ ] Run the relevant checks and review the diff.
+- [ ] Commit with a clear message and push to GitHub.
+- [ ] Check the contribution graph and note the next task.
+
+### Low-energy day? Keep it small
+
+A focused README improvement, a useful test, a reproducible bug report, or clear technical notes can be a valid contribution when it genuinely helps the project. Never add meaningless changes just to colour the graph.
+
+### Streak safeguards
+
+- Keep a short backlog of bite-sized tasks for each active repository.
+- Set a daily reminder on your phone, ideally well before midnight in your local time.
+- Check GitHub's contribution settings and commit email if legitimate work is missing from the graph.
+- Remember that contribution timestamps, repository visibility, branch choice, and GitHub's contribution rules affect what appears.
+- Automation can remind and report; it should not manufacture empty commits or pretend work happened.
+
+**Daily rule:** one meaningful improvement, verified and pushed. Protect the habit, not just the green squares.
