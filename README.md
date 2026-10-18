@@ -282,3 +282,38 @@ Choose one item, complete it, verify the change, and push it:
 - [ ] Review an issue or pull request and leave useful feedback.
 
 **Daily rule:** one meaningful improvement, verified and pushed. Protect the habit, not just the green squares.
+
+
+---
+
+## Repository directory — October 2026
+
+A quick index of public projects and focused engineering experiments. These repositories are learning builds and prototypes unless a project explicitly says otherwise; a README is not a guarantee of production readiness.
+
+### Developer tools and systems
+
+- [Auth Lab](https://github.com/YukiShinobi/auth-lab) — sessions, password hashing, revocation and role checks.
+- [API Observatory](https://github.com/YukiShinobi/api-observatory) — HTTP probing, response timing, redaction and comparison.
+- [Secure File Vault](https://github.com/YukiShinobi/secure-file-vault) — encryption and expiring access-token logic.
+- [Server Status Hub](https://github.com/YukiShinobi/server-status-hub) — TCP health checks and a small status dashboard.
+- [Web Deck](https://github.com/YukiShinobi/streamdeck-web) — browser-based stream-control interface.
+- [Plugin Control Panel](https://github.com/YukiShinobi/plugin-control-panel) — Minecraft server configuration overview and validation.
+- [Moderation Console](https://github.com/YukiShinobi/moderation-console) — moderation cases, evidence, decisions and appeals.
+
+### Reusable engines
+
+- [Rank Engine](https://github.com/YukiShinobi/rank-engine) — ratings, tiers, seasons and leaderboards.
+- [Quest Engine](https://github.com/YukiShinobi/quest-engine) — quest objectives, prerequisites and lifecycle state.
+- [Game Economy Simulator](https://github.com/YukiShinobi/game-economy-simulator) — seeded reward/sink simulations and economy health metrics.
+- [Fitness Data Engine](https://github.com/YukiShinobi/fitness-data-engine) — workout volume, pace, streaks and goal calculations.
+- [Collaborative Kanban](https://github.com/YukiShinobi/collaborative-kanban) — versioned board state and activity history.
+
+### Personal and practical projects
+
+- [FITX](https://github.com/YukiShinobi/fitx-app) — early fitness-tracking prototype.
+- [Gamified Fitness App](https://github.com/YukiShinobi/Gamified-Fitness-App) — full-stack architecture experiment.
+- [Simply Management website](https://github.com/YukiShinobi/SIMPLYMANAGEMENT-WEBSITE) — website for creator, brand and community services.
+- [Personal website](https://github.com/YukiShinobi/yukishinobi.dev) — lightweight developer portfolio.
+- [Risk Findings Component](https://github.com/YukiShinobi/Patrick_Risk_Findings_Component) — ASP.NET Core MVC component for employee risk-review findings.
+
+I prioritise useful, reviewable changes: working features, tests, clearer documentation and honest notes about what still needs integration. I do not use empty commits or automated noise to manufacture contribution activity.
