@@ -263,10 +263,22 @@ A focused README improvement, a useful test, a reproducible bug report, or clear
 
 ### Streak safeguards
 
-- Keep a short backlog of bite-sized tasks for each active repository.
-- Set a daily reminder on your phone, ideally well before midnight in your local time.
-- Check GitHub's contribution settings and commit email if legitimate work is missing from the graph.
-- Remember that contribution timestamps, repository visibility, branch choice, and GitHub's contribution rules affect what appears.
-- Automation can remind and report; it should not manufacture empty commits or pretend work happened.
+- Keep a short backlog of bite-sized tasks for each active repository, so you can start quickly.
+- Set a daily reminder and aim to finish well before midnight. GitHub timestamps contribution activity using UTC, so the graph's day may differ from your local calendar near midnight.
+- Push real work to the repository's default branch (or `gh-pages` where applicable). Commits on an ordinary feature branch may not show on the graph until they reach the default branch.
+- Make sure the commit author email is connected to your GitHub account. Check **Settings → Emails** if a real commit is missing.
+- Turn on **private contributions** in your profile's contribution settings if you want eligible private-repository activity represented anonymously.
+- Give qualifying contributions up to 24 hours to appear before troubleshooting.
+- Automation can remind you and help review your progress; it must not manufacture empty commits or pretend work happened.
+
+### Quick daily task queue
+
+Choose one item, complete it, verify the change, and push it:
+
+- [ ] Fix one reproducible bug or confusing UI detail.
+- [ ] Add or improve a test for existing behaviour.
+- [ ] Document a setup step, decision, or known issue that would help the next developer.
+- [ ] Refactor a small section without changing its behaviour.
+- [ ] Review an issue or pull request and leave useful feedback.
 
 **Daily rule:** one meaningful improvement, verified and pushed. Protect the habit, not just the green squares.
