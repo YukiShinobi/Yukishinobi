@@ -1,0 +1,73 @@
+import tempfile
+import unittest
+from pathlib import Path
+from motorsport.telemetry import read_samples, summarize, FIELDS
+from motorsport.strategy import race_time
+
+class TelemetryTests(unittest.TestCase):
+    def read(self, body):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'test.csv'
+            path.write_text(','.join(FIELDS) + '\n' + body)
+            return read_samples(path)
+
+    def test_fixture_summary(self):
+        rows = read_samples(Path(__file__).resolve().parents[1] / 'data/sample-telemetry.csv')
+        result = summarize(rows)
+        self.assertEqual(len(result), 2)
+        self.assertEqual(result[0]['max_speed_kph'], 120)
+        self.assertEqual(result[0]['sample_span_s'], 2)
+        self.assertAlmostEqual(result[0]['sample_mean_speed_kph'], 310 / 3)
+
+    def test_invalid_values(self):
+        for row in ['1,0,nan,50,0,3', '1,0,inf,50,0,3', '1,0,-1,50,0,3',
+                    '1,0,100,101,0,3', '1,0,100,50,-1,3', '1,0,100,50,0,9',
+                    '1.5,0,100,50,0,3', '1,0,100,50,0,3.5', '0,0,100,50,0,3',
+                    '1,-1,100,50,0,3', '1,0,100,50,0', '1,0,100,50,0,3,extra']:
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                self.read(row + '\n')
+
+    def test_empty_file(self):
+        with self.assertRaises(ValueError): self.read('')
+
+    def test_duplicate_or_reversed_time(self):
+        for timestamp in (0, -1):
+            with self.subTest(timestamp=timestamp), self.assertRaises(ValueError):
+                self.read(f'1,0,100,50,0,3\n1,{timestamp},100,50,0,3\n')
+
+    def test_reversed_laps(self):
+        with self.assertRaises(ValueError):
+            self.read('2,0,100,50,0,3\n1,1,100,50,0,3\n')
+
+    def test_wrong_header(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'bad.csv'
+            path.write_text('speed,lap\n100,1\n')
+            with self.assertRaises(ValueError): read_samples(path)
+
+class StrategyTests(unittest.TestCase):
+    def test_hand_calculated_no_stop(self):
+        self.assertEqual(race_time(3, base_lap_s=10, degradation_s=2), 10+12+14)
+
+    def test_stop_resets_age_after_lap(self):
+        self.assertEqual(race_time(3, (1,), 10, 2, 5), 10+5+10+12)
+
+    def test_custom_base_is_respected(self):
+        self.assertEqual(race_time(2, base_lap_s=42, degradation_s=0), 84)
+
+    def test_zero_degradation_stops_only_add_loss(self):
+        self.assertEqual(race_time(5, (2,4), 10, 0, 7), 64)
+
+    def test_invalid_stops(self):
+        for stops in ((0,), (3,), (1,1), (1.5,), (True,)):
+            with self.subTest(stops=stops), self.assertRaises(ValueError): race_time(3, stops)
+
+    def test_invalid_laps(self):
+        for laps in (0,-1,2.5,True):
+            with self.subTest(laps=laps), self.assertRaises(ValueError): race_time(laps)
+
+    def test_invalid_parameters(self):
+        for kwargs in ({'base_lap_s':0}, {'degradation_s':-1}, {'pit_loss_s':float('nan')}, {'base_lap_s':float('inf')}):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError): race_time(3, **kwargs)
+
+if __name__ == '__main__': unittest.main()
