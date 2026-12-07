@@ -48,6 +48,7 @@ def summarize(samples):
         groups[sample["lap"]].append(sample)
     return [{"lap": lap, "samples": len(rows),
              "sample_span_s": rows[-1]["elapsed_s"] - rows[0]["elapsed_s"],
+             "min_speed_kph": min(row["speed_kph"] for row in rows),
              "max_speed_kph": max(row["speed_kph"] for row in rows),
              "sample_mean_speed_kph": sum(row["speed_kph"] for row in rows) / len(rows)}
             for lap, rows in sorted(groups.items())]

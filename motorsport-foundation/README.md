@@ -16,7 +16,7 @@ On Windows use `py -3` instead of `python` if necessary. No Python packages, cre
 
 Implemented: strict CSV telemetry validation, per-lap sampled statistics, a deterministic simplified strategy model and regression tests. All fixture data is synthetic. Sampled mean speed is not time-weighted; sample duration is not a measured full lap time.
 
-The C# API is a separate scaffold with synthetic in-memory lap records, health/list/detail routes and a smoke test. It still needs local/CI compilation verification, database persistence and integration tests. See [API instructions](projects/race-data-api/README.md).
+The C# API is a separate scaffold with synthetic in-memory lap records, health/list/detail routes and a smoke test. The initial .NET 10 build and HTTP smoke tests passed in GitHub Actions. It still needs database persistence and broader integration tests. See [API instructions](projects/race-data-api/README.md).
 
 ## Learning sequence
 
@@ -34,3 +34,5 @@ See [roadmap](docs/ROADMAP.md), [architecture](docs/ARCHITECTURE.md), [GitHub re
 Use explicit units, label synthetic data, test invalid inputs, record measured results with hardware and dataset size, and never claim production readiness from a green unit test alone. Do not commit credentials or proprietary team/game data. Record source, licence and permitted usage before importing external datasets.
 
 This starter was prepared with AI assistance. Yuki should implement the learning tasks, review each change, and be able to explain the code before using it as interview evidence.
+
+Start our guided coding sessions with [Lesson 1](docs/LESSON-01.md).

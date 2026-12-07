@@ -19,6 +19,19 @@ class TelemetryTests(unittest.TestCase):
         self.assertEqual(result[0]['sample_span_s'], 2)
         self.assertAlmostEqual(result[0]['sample_mean_speed_kph'], 310 / 3)
 
+    def test_minimum_is_per_lap(self):
+        rows = self.read('1,0,80,50,0,3\n1,1,120,50,0,3\n2,90,95,50,0,3\n2,91,105,50,0,3\n')
+        self.assertEqual([lap['min_speed_kph'] for lap in summarize(rows)], [80, 95])
+
+    def test_stationary_sample_is_valid_minimum(self):
+        result = summarize(self.read('1,0,0,0,0,0\n1,1,30,50,0,1\n'))
+        self.assertEqual(result[0]['min_speed_kph'], 0)
+
+    def test_single_sample_minimum_equals_maximum(self):
+        result = summarize(self.read('1,0,42,50,0,3\n'))[0]
+        self.assertEqual(result['min_speed_kph'], 42)
+        self.assertEqual(result['max_speed_kph'], 42)
+
     def test_invalid_values(self):
         for row in ['1,0,nan,50,0,3', '1,0,inf,50,0,3', '1,0,-1,50,0,3',
                     '1,0,100,101,0,3', '1,0,100,50,-1,3', '1,0,100,50,0,9',
