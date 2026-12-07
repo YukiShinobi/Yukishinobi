@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Start as one workspace so the projects share data contracts and tests. Split repositories only when components have independent releases. Python owns analysis, C# owns the API, and C++ will own the measured performance experiment. A dashboard will consume the API; no dashboard or live stream exists yet.
+Start as one workspace so the projects share data contracts and tests. Split repositories only when components have independent releases. Python owns analysis, C# owns the API, and C++ will own the measured performance experiment. The local dashboard now consumes Python telemetry endpoints that reuse the validator. The C# API still serves separate synthetic lap records; integration and live streaming remain planned.
 
 Use integer milliseconds for stored lap times, seconds for sample timestamps, km/h for speed and percentages for pedals. Do not silently mix units. Preserve session IDs and data provenance when persistent import is added.
 

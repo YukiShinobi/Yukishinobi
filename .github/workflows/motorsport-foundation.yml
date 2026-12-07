@@ -49,3 +49,32 @@ jobs:
           done
           cat /tmp/motorsport-api.log
           exit 1
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: motorsport-foundation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - name: Dashboard browser checks
+        shell: bash
+        run: |
+          python -m motorsport.dashboard > /tmp/dashboard.log 2>&1 &
+          dashboard_pid=$!
+          trap 'kill "$dashboard_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8765/api/telemetry > /dev/null; then
+              CHROME_PATH=/usr/bin/google-chrome node scripts/check_dashboard.cjs
+              exit $?
+            fi
+            sleep 1
+          done
+          cat /tmp/dashboard.log
+          exit 1

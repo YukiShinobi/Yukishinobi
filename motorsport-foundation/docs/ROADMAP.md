@@ -6,7 +6,7 @@
 |---|---|---|
 | race-data-api | C# scaffold; not locally compiled | Read synthetic laps, then add tested persistence |
 | telemetry analysis | Python starter with unit tests | Strict import and sampled lap statistics |
-| telemetry-dashboard | Planned | Compare laps with speed/pedal charts and explicit units. |
+| telemetry-dashboard | Local prototype implemented | Compare laps with speed/pedal charts and explicit units. |
 | live-telemetry | Planned | Replay synthetic readings into a dashboard. |
 | strategy-simulator | Planned | Extend motorsport/strategy.py into a scenario comparison tool. |
 | cpp-telemetry-engine | Planned | Implement and benchmark the telemetry contract in C++. |

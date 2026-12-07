@@ -36,3 +36,7 @@ Use explicit units, label synthetic data, test invalid inputs, record measured r
 This starter was prepared with AI assistance. Yuki should implement the learning tasks, review each change, and be able to explain the code before using it as interview evidence.
 
 Start our guided coding sessions with [Lesson 1](docs/LESSON-01.md).
+
+## Open the telemetry dashboard
+
+Run `python -m motorsport.dashboard`, then open http://127.0.0.1:8765. The [dashboard guide](projects/telemetry-dashboard/README.md) explains comparison charts, CSV import and current limits.

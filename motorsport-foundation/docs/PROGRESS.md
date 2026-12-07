@@ -12,3 +12,7 @@ For each meaningful technical milestone, update the private general Tech CV and 
 - Lesson 1: per-lap minimum sampled speed, three regression tests and explanation. 16 Python tests pass locally; this revision must pass CI before claiming remote verification.
 - Ownership: implementation prepared with AI assistance; Yuki's understanding exercise is pending.
 - CV phrasing: “Motorsport Engineering Lab — ongoing guided project using Python and C#, with synthetic telemetry validation, per-lap statistics, a simplified strategy model and an ASP.NET Core API; automated tests and GitHub Actions.”
+
+## Telemetry dashboard milestone — 7 December 2026
+
+Local HTML/CSS/JavaScript dashboard with lap comparison, observed speed/pedal plots, statistics, accessible sample table, CSV validation/import, demo reset and error states. Reuses the Python analysis backend; C# telemetry integration and live feeds remain future work. 23 Python tests pass locally. Browser checks are tracked separately. Implementation remains AI-assisted guided project work.
